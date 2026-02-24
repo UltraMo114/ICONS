@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Engineering Lab — ICONS</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #1c2128;
+  --bg-card: #21262d;
+  --border: #30363d;
+  --border-accent: #3d444d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --accent: #58a6ff;
+  --accent-dim: #1f6feb;
+  --accent-warm: #d2a8ff;
+  --success: #3fb950;
+  --warning: #d29922;
+  --danger: #f85149;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 2px 8px rgba(0,0,0,.3);
+  --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+html { font-size: 14px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.header-brand h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.header-brand h1 span { color: var(--accent); }
+.header-credit {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.header-badge {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ===== Main Layout ===== */
+.main {
+  display: grid;
+  grid-template-columns: 340px 1fr 380px;
+  gap: 0;
+  min-height: calc(100vh - 64px);
+}
+
+/* ===== Panel base ===== */
+.panel {
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+.panel:last-child { border-right: none; }
+.panel-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ===== Input Panel (Left) ===== */
+.mode-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.mode-tab {
+  flex: 1;
+  padding: 0.55rem 0;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: none;
+  transition: all 0.15s;
+}
+.mode-tab.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.mode-tab:hover:not(.active) {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+.input-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.03em;
+}
+.input-group .hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+.input-group input[type="number"],
+.input-group input[type="text"] {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-group input:focus {
+  border-color: var(--accent);
+}
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+}
+.input-row .input-group { margin-bottom: 0; }
+
+select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+}
+select:focus { border-color: var(--accent); }
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.btn-primary {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent-dim);
+  width: 100%;
+}
+.btn-primary:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+.btn-secondary:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+}
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+/* ===== Preview Panel (Center) ===== */
+.preview-panel {
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+.color-swatch-container {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 1.5rem;
+}
+.color-swatch {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s;
+  background: #333;
+}
+.swatch-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.swatch-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,.5);
+}
+.swatch-depth {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,.75);
+  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+.gamut-badge {
+  display: none;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(248,81,73,.85);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+.gamut-badge.visible { display: block; }
+
+/* Science data cards */
+.data-cards {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.data-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+}
+.data-card.full-width {
+  grid-column: 1 / -1;
+}
+.data-card-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+.data-card-value {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+.data-card-value.accent { color: var(--accent); }
+.data-card-value.warm { color: var(--accent-warm); }
+
+/* ===== Output Panel (Right) ===== */
+.output-panel {
+  background: var(--bg-tertiary);
+}
+.css-block {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  margin-bottom: 0.85rem;
+  position: relative;
+}
+.css-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.css-block-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.copy-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.copy-btn.copied {
+  color: var(--success);
+  border-color: var(--success);
+}
+.css-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.css-code .prop { color: var(--accent); }
+.css-code .val { color: var(--accent-warm); }
+.css-code .comment { color: var(--text-muted); font-style: italic; }
+
+.export-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .panel { border-right: none; border-bottom: 1px solid var(--border); }
+  .preview-panel { min-height: 50vh; }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-accent); }
+
+/* ===== Placeholder state ===== */
+.placeholder-msg {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 2rem 1rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="header-brand">
+    <h1><span>Color Engineering</span> Lab</h1>
+    <span class="header-credit">Powered by Ming Ronnier Luo</span>
+  </div>
+  <span class="header-badge">ICONS sCAM Engine</span>
+</header>
+
+<!-- ===== Main Three-Column Layout ===== -->
+<main class="main">
+
+  <!-- LEFT: Input Panel -->
+  <section class="panel input-panel" id="inputPanel">
+    <div class="panel-title">Color Input</div>
+
+    <!-- Mode Tabs -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="xyz" onclick="switchMode('xyz')">XYZ</button>
+      <button class="mode-tab" data-mode="lab" onclick="switchMode('lab')">L*a*b*</button>
+    </div>
+
+    <!-- XYZ Input -->
+    <div id="xyzInputs">
+      <div class="input-row">
+        <div class="input-group">
+          <label>X</label>
+          <input type="number" id="inX" value="41.24" step="0.01" min="0" max="150">
+        </div>
+        <div class="input-group">
+          <label>Y</label>
+          <input type="number" id="inY" value="21.26" step="0.01" min="0" max="150">
+        </div>
+        <div class="input-group">
+          <label>Z</label>
+          <input type="number" id="inZ" value="1.93" step="0.01" min="0" max="150">
+        </div>
+      </div>
+      <div class="hint" style="margin-top:0.3rem;font-size:0.7rem;color:var(--text-muted)">D65 illuminant, 0–100 scale</div>
+    </div>
+
+    <!-- LAB Input (hidden by default) -->
+    <div id="labInputs" style="display:none">
+      <div class="input-row">
+        <div class="input-group">
+          <label>L*</label>
+          <input type="number" id="inL" value="50" step="0.1" min="0" max="100">
+        </div>
+        <div class="input-group">
+          <label>a*</label>
+          <input type="number" id="inA" value="60" step="0.1" min="-128" max="128">
+        </div>
+        <div class="input-group">
+          <label>b*</label>
+          <input type="number" id="inB" value="40" step="0.1" min="-128" max="128">
+        </div>
+      </div>
+      <div class="hint" style="margin-top:0.3rem;font-size:0.7rem;color:var(--text-muted)">CIELAB D65 reference</div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- Viewing Conditions -->
+    <div class="panel-title" style="margin-top:0">Viewing Conditions</div>
+    <div class="input-group">
+      <label>Adapting Luminance (La)</label>
+      <input type="number" id="inLa" value="64" step="1" min="0.1" max="500">
+    </div>
+    <div class="input-group">
+      <label>Background Luminance (Yb)</label>
+      <input type="number" id="inYb" value="20" step="1" min="1" max="100">
+    </div>
+    <div class="input-group">
+      <label>Surround</label>
+      <select id="inSurround">
+        <option value="avg" selected>Average</option>
+        <option value="dim">Dim</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- Whitepoint -->
+    <div class="panel-title" style="margin-top:0">Reference White (D65)</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Xw</label>
+        <input type="number" id="inXw" value="95.047" step="0.001">
+      </div>
+      <div class="input-group">
+        <label>Yw</label>
+        <input type="number" id="inYw" value="100.0" step="0.001">
+      </div>
+      <div class="input-group">
+        <label>Zw</label>
+        <input type="number" id="inZw" value="108.883" step="0.001">
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <button class="btn btn-primary" onclick="compute()">Compute Color</button>
+  </section>
+
+  <!-- CENTER: Preview Panel -->
+  <section class="panel preview-panel" id="previewPanel">
+    <div class="panel-title" style="width:100%;max-width:420px">Color Preview</div>
+
+    <div class="color-swatch-container">
+      <div class="color-swatch" id="colorSwatch">
+        <div class="gamut-badge" id="gamutBadge">Out of sRGB Gamut</div>
+        <div class="swatch-label">
+          <span class="swatch-name" id="swatchName">—</span>
+          <span class="swatch-depth" id="swatchDepth"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="data-cards" id="dataCards">
+      <div class="data-card">
+        <div class="data-card-label">sCAM Lightness (J)</div>
+        <div class="data-card-value accent" id="dcJ">—</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-label">sCAM Chroma (C)</div>
+        <div class="data-card-value accent" id="dcC">—</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-label">sCAM Hue (h)</div>
+        <div class="data-card-value accent" id="dcH">—</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-label">NCS Hue Name</div>
+        <div class="data-card-value warm" id="dcNCS">—</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-label">Depth (D)</div>
+        <div class="data-card-value" id="dcD">—</div>
+      </div>
+      <div class="data-card">
+        <div class="data-card-label">Hue Composition (H)</div>
+        <div class="data-card-value" id="dcHcomp">—</div>
+      </div>
+      <div class="data-card full-width">
+        <div class="data-card-label">L*a*b*</div>
+        <div class="data-card-value" id="dcLab">—</div>
+      </div>
+      <div class="data-card full-width">
+        <div class="data-card-label">XYZ (D65)</div>
+        <div class="data-card-value" id="dcXYZ">—</div>
+      </div>
+      <div class="data-card full-width">
+        <div class="data-card-label">Universal Name (u_name)</div>
+        <div class="data-card-value warm" id="dcUname">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: Output Panel -->
+  <section class="panel output-panel" id="outputPanel">
+    <div class="panel-title">CSS Output</div>
+
+    <div class="css-block" id="cssHex">
+      <div class="css-block-header">
+        <span class="css-block-title">Hex</span>
+        <button class="copy-btn" onclick="copyBlock('hex')">Copy</button>
+      </div>
+      <div class="css-code" id="codeHex">—</div>
+    </div>
+
+    <div class="css-block" id="cssRgb">
+      <div class="css-block-header">
+        <span class="css-block-title">RGB</span>
+        <button class="copy-btn" onclick="copyBlock('rgb')">Copy</button>
+      </div>
+      <div class="css-code" id="codeRgb">—</div>
+    </div>
+
+    <div class="css-block" id="cssLab">
+      <div class="css-block-header">
+        <span class="css-block-title">CSS Lab</span>
+        <button class="copy-btn" onclick="copyBlock('lab')">Copy</button>
+      </div>
+      <div class="css-code" id="codeLab">—</div>
+    </div>
+
+    <div class="css-block" id="cssOklch">
+      <div class="css-block-header">
+        <span class="css-block-title">OKLCh (approx)</span>
+        <button class="copy-btn" onclick="copyBlock('oklch')">Copy</button>
+      </div>
+      <div class="css-code" id="codeOklch">—</div>
+    </div>
+
+    <div class="css-block" id="cssColorSrgb">
+      <div class="css-block-header">
+        <span class="css-block-title">color(srgb)</span>
+        <button class="copy-btn" onclick="copyBlock('colorsrgb')">Copy</button>
+      </div>
+      <div class="css-code" id="codeColorSrgb">—</div>
+    </div>
+
+    <div class="css-block" id="cssVars">
+      <div class="css-block-header">
+        <span class="css-block-title">CSS Custom Properties</span>
+        <button class="copy-btn" onclick="copyBlock('vars')">Copy</button>
+      </div>
+      <div class="css-code" id="codeVars">—</div>
+    </div>
+
+    <div class="css-block" id="cssToken">
+      <div class="css-block-header">
+        <span class="css-block-title">Design Token</span>
+        <button class="copy-btn" onclick="copyBlock('token')">Copy</button>
+      </div>
+      <div class="css-code" id="codeToken">—</div>
+    </div>
+
+    <div class="export-buttons">
+      <button class="btn btn-secondary btn-sm" onclick="downloadJSON()">Export JSON</button>
+      <button class="btn btn-secondary btn-sm" onclick="downloadCSS()">Export CSS</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// === ICONS sCAM Engine — Pure JavaScript Port ===
+// Ported from Python: util.py, colorname.py, display.py, web_export.py
+
+// ─── Matrix & Vector Utilities ───
+function matMulVec(M, v) {
+  return M.map(row => row[0]*v[0] + row[1]*v[1] + row[2]*v[2]);
+}
+function matTranspose(M) {
+  return [
+    [M[0][0], M[1][0], M[2][0]],
+    [M[0][1], M[1][1], M[2][1]],
+    [M[0][2], M[1][2], M[2][2]]
+  ];
+}
+function matInverse(M) {
+  const [[a,b,c],[d,e,f],[g,h,i]] = M;
+  const det = a*(e*i-f*h) - b*(d*i-f*g) + c*(d*h-e*g);
+  const inv = 1/det;
+  return [
+    [(e*i-f*h)*inv, (c*h-b*i)*inv, (b*f-c*e)*inv],
+    [(f*g-d*i)*inv, (a*i-c*g)*inv, (c*d-a*f)*inv],
+    [(d*h-e*g)*inv, (b*g-a*h)*inv, (a*e-b*d)*inv]
+  ];
+}
+
+// ─── Constants (from util.py) ───
+const XYZ_TO_LMS = [
+  [0.400227052325915, 0.707583738918745, -0.080809279274243],
+  [-0.226301727628935, 1.165334160925190, 0.045699378859811],
+  [0.0, 0.0, 0.918416046041877]
+];
+const LMS_TO_XYZ = matInverse(XYZ_TO_LMS);
+
+const LMS_TO_IAB = [
+  [65.57377049, 32.78688525, 1.63934426],
+  [430.0, -470.0, 40.0],
+  [49.0, 49.0, -98.0]
+];
+const IAB_TO_LMS = matInverse(LMS_TO_IAB);
+
+const CAT16_XYZ_TO_RGB = [
+  [0.401288, 0.650173, -0.051461],
+  [-0.250268, 1.204414, 0.045854],
+  [-0.002079, 0.048952, 0.953127]
+];
+const CAT16_RGB_TO_XYZ = [
+  [1.86206786, -1.01125463, 0.14918677],
+  [0.38752654, 0.62144744, -0.00897398],
+  [-0.01584150, -0.03412294, 1.04996444]
+];
+
+const XYZW_D65 = [95.047, 100.0, 108.883];
+
+const SURROUND_PARAMS = {
+  avg:  { F: 1.0, c: 0.52, Fm: 1.0 },
+  dim:  { F: 0.9, c: 0.50, Fm: 0.95 },
+  dark: { F: 0.8, c: 0.39, Fm: 0.85 }
+};
+
+const HUE_DATA = {
+  h_i: [16.5987, 80.2763, 157.779, 219.7174, 376.5987],
+  e_i: [0.7, 0.6, 1.2, 0.9, 0.7],
+  H_i: [0, 100, 200, 300, 400]
+};
+
+// ─── XYZ ↔ sUCS (Iab) ───
+function xyzToSucs(xyz) {
+  const scaled = xyz.map(v => v / 100.0);
+  const lms = matMulVec(XYZ_TO_LMS, scaled);
+  const lmsTm = lms.map(v => Math.sign(v) * Math.pow(Math.abs(v), 0.43));
+  const iab = matMulVec(LMS_TO_IAB, lmsTm);
+  const [I, a, b] = iab;
+  const C = Math.sqrt(a*a + b*b);
+  const C1 = Math.log1p(0.0447 * C) / 0.0252;
+  const a1 = C !== 0 ? C1 * a / C : 0;
+  const b1 = C !== 0 ? C1 * b / C : 0;
+  return [I, a1, b1];
+}
+
+function sucsToXyz(iab1) {
+  const [I, a1, b1] = iab1;
+  const C1 = Math.sqrt(a1*a1 + b1*b1);
+  const C = (Math.exp(0.0252 * C1) - 1) / 0.0447;
+  const a = C1 !== 0 ? C * a1 / C1 : 0;
+  const b = C1 !== 0 ? C * b1 / C1 : 0;
+  const lmsTm = matMulVec(IAB_TO_LMS, [I, a, b]);
+  const power = 1.0 / 0.43;
+  const lms = lmsTm.map(v => Math.sign(v) * Math.pow(Math.abs(v), power));
+  const xyzD65 = matMulVec(LMS_TO_XYZ, lms);
+  return xyzD65.map(v => v * 100.0);
+}
+
+// ─── CAT16 Chromatic Adaptation ───
+function cat16(xyzSource, xyzWSource, xyzWRef, la, fLevel) {
+  const dSource = Math.max(0, Math.min(1,
+    fLevel * (1.0 - (1.0/3.6) * Math.exp((-la - 42.0) / 92.0))
+  ));
+  const dRef = dSource;
+
+  const rgbWSource = matMulVec(CAT16_XYZ_TO_RGB, xyzWSource);
+  const rgbWRef = matMulVec(CAT16_XYZ_TO_RGB, xyzWRef);
+
+  const yWSource = xyzWSource[1];
+  const yWRef = xyzWRef[1];
+
+  const dFactorSource = rgbWSource.map(v => dSource * (yWSource / v) + 1.0 - dSource);
+  const dFactorRef = rgbWRef.map(v => dRef * (yWRef / v) + 1.0 - dRef);
+  const adaptRatios = dFactorSource.map((v, i) => v / dFactorRef[i]);
+
+  const rgbSource = matMulVec(CAT16_XYZ_TO_RGB, xyzSource);
+  const rgbAdapted = rgbSource.map((v, i) => v * adaptRatios[i]);
+  return matMulVec(CAT16_RGB_TO_XYZ, rgbAdapted);
+}
+
+// ─── XYZ → sCAM (J, C, h, H, D) ───
+function xyzToScam(xyz, xyzW, yb, la, surround) {
+  const sp = SURROUND_PARAMS[surround];
+  const { F, c } = sp;
+  const n = yb / xyzW[1];
+  const z = 1.48 + Math.sqrt(n);
+
+  const xyzD65 = cat16(xyz, xyzW, XYZW_D65, la, F);
+  const iab = xyzToSucs(xyzD65);
+  const [I, a, b] = iab;
+  const C1 = Math.sqrt(a*a + b*b);
+  const J = 100 * Math.pow(I / 100, c * z);
+  let h = Math.atan2(b, a) * 180 / Math.PI;
+  if (h < 0) h += 360;
+
+  // Hue composition H
+  const { h_i, e_i, H_i } = HUE_DATA;
+  let hMod = h < h_i[0] ? h + 360 : h;
+  let idx = 0;
+  for (let i = h_i.length - 1; i >= 0; i--) {
+    if (hMod >= h_i[i]) { idx = i; break; }
+  }
+  const temp = (hMod - h_i[idx]) / e_i[idx];
+  const temp1 = (h_i[idx+1] - hMod) / e_i[idx+1];
+  const H = H_i[idx] + 100 * temp / (temp + temp1);
+
+  // Depth D
+  const D = 1.3 * Math.sqrt(Math.pow(100 - J, 2) + 1.6 * Math.pow(C1, 2));
+
+  return { J, C: C1, h, H, D };
+}
+
+// ─── sCAM inverse: JCh → XYZ ───
+function scamToXyz(jch, xyzW, yb, la, surround) {
+  const sp = SURROUND_PARAMS[surround];
+  const { F, c } = sp;
+  const n = yb / xyzW[1];
+  const z = 1.48 + Math.sqrt(n);
+
+  const [J, C, h] = jch;
+  const I = 100.0 * Math.pow(J / 100.0, 1.0 / (c * z));
+  const hRad = h * Math.PI / 180;
+  const a = C * Math.cos(hRad);
+  const b = C * Math.sin(hRad);
+
+  const xyzD65 = sucsToXyz([I, a, b]);
+  return cat16(xyzD65, XYZW_D65, xyzW, la, F);
+}
+
+// ─── XYZ ↔ CIELAB (D65) ───
+function xyzToLab(xyz, xyzW) {
+  const epsilon = 216 / 24389;
+  const kappa = 24389 / 27;
+  const f = v => v > epsilon ? Math.cbrt(v) : (kappa * v + 16) / 116;
+  const fx = f(xyz[0] / xyzW[0]);
+  const fy = f(xyz[1] / xyzW[1]);
+  const fz = f(xyz[2] / xyzW[2]);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+function labToXyz(lab, xyzW) {
+  const epsilon = 216 / 24389;
+  const kappa = 24389 / 27;
+  const [L, a, b] = lab;
+  const fy = (L + 16) / 116;
+  const fx = a / 500 + fy;
+  const fz = fy - b / 200;
+  const xr = Math.pow(fx, 3) > epsilon ? Math.pow(fx, 3) : (116 * fx - 16) / kappa;
+  const yr = L > kappa * epsilon ? Math.pow((L + 16) / 116, 3) : L / kappa;
+  const zr = Math.pow(fz, 3) > epsilon ? Math.pow(fz, 3) : (116 * fz - 16) / kappa;
+  return [xr * xyzW[0], yr * xyzW[1], zr * xyzW[2]];
+}
+
+// ─── sRGB ↔ XYZ (IEC 61966-2-1) ───
+const SRGB_TO_XYZ_M = [
+  [0.4124564, 0.3575761, 0.1804375],
+  [0.2126729, 0.7151522, 0.0721750],
+  [0.0193339, 0.1191920, 0.9503041]
+];
+const XYZ_TO_SRGB_M = matInverse(SRGB_TO_XYZ_M);
+
+function srgbGamma(v) {
+  return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1/2.4) - 0.055;
+}
+function srgbInvGamma(v) {
+  return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+}
+
+function xyzToSrgb(xyz) {
+  const lin = matMulVec(XYZ_TO_SRGB_M, xyz.map(v => v / 100));
+  return lin.map(srgbGamma);
+}
+function srgbToXyz(rgb) {
+  const lin = rgb.map(srgbInvGamma);
+  return matMulVec(SRGB_TO_XYZ_M, lin).map(v => v * 100);
+}
+
+// ─── Color Naming (from colorname.py) ───
+function getDepthDescription(D) {
+  if (D < 20) return 'Very pale';
+  if (D < 40) return 'Pale';
+  if (D < 60) return 'Mid depth';
+  if (D < 80) return 'Deep';
+  return 'Very Deep';
+}
+
+function getNcsHueName(H) {
+  H = ((H % 400) + 400) % 400;
+  if (H === 0) return 'R';
+  if (H === 100) return 'Y';
+  if (H === 200) return 'G';
+  if (H === 300) return 'B';
+  if (H > 0 && H < 100) return `Y${Math.round(100 - H)}R`;
+  if (H > 100 && H < 200) return `G${Math.round(200 - H)}Y`;
+  if (H > 200 && H < 300) return `B${Math.round(300 - H)}G`;
+  return `R${Math.round(400 - H)}B`;
+}
+
+function classifyColor(lab) {
+  const [L, a, b] = lab;
+  const C = Math.sqrt(a*a + b*b);
+  let h = (Math.atan2(b, a) * 180 / Math.PI) % 360;
+  if (h < 0) h += 360;
+
+  // Achromatic
+  if (C <= 5) {
+    if (L > 89) return 'White';
+    if (L > 50) return 'Light Grey';
+    if (L > 36) return 'Dark Grey';
+    return 'Black';
+  }
+  // Special chromatic
+  if (L > 29 && L <= 60 && C <= 44 && h >= 20 && h <= 80) return 'Brown';
+  if (L > 60 && C <= 50 && (h >= 343 || h <= 40)) return 'Pink';
+  // Hue-based
+  if (h <= 41) return 'Red';
+  if (h <= 70) return 'Orange';
+  if (h <= 99) return 'Yellow';
+  if (h <= 200) return 'Green';
+  if (h <= 244) return 'Turquoise';
+  if (h <= 279) return 'Blue';
+  return 'Purple';
+}
+
+// ─── u_name Generation (from models.py) ───
+function generateUname(J, C, h, ncsName, depthDesc, classification) {
+  const jStr = String(Math.floor(J)).padStart(3, '0');
+  const cStr = String(Math.floor(C)).padStart(3, '0');
+  const hStr = String(Math.floor(h)).padStart(3, '0');
+  const ncs = ncsName.replace(/\s/g, '');
+  const depth = depthDesc.replace(/\s/g, '');
+  const cls = classification.replace(/\s/g, '');
+  return `${jStr}${cStr}${hStr}${ncs}${depth}${cls}`;
+}
+
+// ─── CSS Format Helpers (from web_export.py) ───
+function rgbToHex(rgb) {
+  return '#' + rgb.map(v => {
+    const c = Math.max(0, Math.min(255, Math.round(v * 255)));
+    return c.toString(16).padStart(2, '0');
+  }).join('');
+}
+
+function rgbToCssRgb(rgb) {
+  const [r, g, b] = rgb.map(v => +(v * 255).toFixed(1));
+  return `rgb(${r} ${g} ${b})`;
+}
+
+function labToCssLab(lab) {
+  const [L, a, b] = lab.map(v => +v.toFixed(2));
+  return `lab(${L}% ${a} ${b})`;
+}
+
+function jchToCssOklch(jch) {
+  const L = +(jch[0] / 100).toFixed(4);
+  const C = +(jch[1] / 100).toFixed(4);
+  const h = +jch[2].toFixed(2);
+  return `oklch(${L} ${C} ${h})`;
+}
+
+function rgbToCssColorSrgb(rgb) {
+  const [r, g, b] = rgb.map(v => +v.toFixed(4));
+  return `color(srgb ${r} ${g} ${b})`;
+}
+
+// ─── UI State ───
+let currentMode = 'xyz';
+let lastResult = null;
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+  document.getElementById('xyzInputs').style.display = mode === 'xyz' ? '' : 'none';
+  document.getElementById('labInputs').style.display = mode === 'lab' ? '' : 'none';
+}
+
+// ─── Main Compute Function ───
+function compute() {
+  const xyzW = [
+    parseFloat(document.getElementById('inXw').value),
+    parseFloat(document.getElementById('inYw').value),
+    parseFloat(document.getElementById('inZw').value)
+  ];
+  const la = parseFloat(document.getElementById('inLa').value);
+  const yb = parseFloat(document.getElementById('inYb').value);
+  const surround = document.getElementById('inSurround').value;
+
+  let xyz, lab;
+  if (currentMode === 'xyz') {
+    xyz = [
+      parseFloat(document.getElementById('inX').value),
+      parseFloat(document.getElementById('inY').value),
+      parseFloat(document.getElementById('inZ').value)
+    ];
+    lab = xyzToLab(xyz, xyzW);
+  } else {
+    lab = [
+      parseFloat(document.getElementById('inL').value),
+      parseFloat(document.getElementById('inA').value),
+      parseFloat(document.getElementById('inB').value)
+    ];
+    xyz = labToXyz(lab, xyzW);
+  }
+
+  // sCAM computation
+  const scam = xyzToScam(xyz, xyzW, yb, la, surround);
+  const { J, C, h, H, D } = scam;
+
+  // Color naming
+  const ncsName = getNcsHueName(H);
+  const depthDesc = getDepthDescription(D);
+  const classification = classifyColor(lab);
+  const uname = generateUname(J, C, h, ncsName, depthDesc, classification);
+
+  // sRGB conversion & gamut check
+  const rgbRaw = xyzToSrgb(xyz);
+  const outOfGamut = rgbRaw.some(v => v < -0.001 || v > 1.001) ||
+                     xyz.some((v, i) => v < 0 || v > xyzW[i]);
+  const rgb = rgbRaw.map(v => Math.max(0, Math.min(1, v)));
+
+  // Store result
+  lastResult = { xyz, lab, J, C, h, H, D, ncsName, depthDesc, classification, uname, rgb, rgbRaw, outOfGamut, xyzW };
+
+  updatePreview();
+  updateOutput();
+}
+
+// ─── Update Preview Panel ───
+function updatePreview() {
+  const r = lastResult;
+  if (!r) return;
+
+  const hex = rgbToHex(r.rgb);
+  document.getElementById('colorSwatch').style.backgroundColor = hex;
+  document.getElementById('swatchName').textContent = r.classification;
+  document.getElementById('swatchDepth').textContent = `${r.depthDesc} · ${r.ncsName}`;
+
+  const badge = document.getElementById('gamutBadge');
+  badge.classList.toggle('visible', r.outOfGamut);
+
+  document.getElementById('dcJ').textContent = r.J.toFixed(2);
+  document.getElementById('dcC').textContent = r.C.toFixed(2);
+  document.getElementById('dcH').textContent = r.h.toFixed(2) + '°';
+  document.getElementById('dcNCS').textContent = r.ncsName;
+  document.getElementById('dcD').textContent = r.D.toFixed(2) + ' — ' + r.depthDesc;
+  document.getElementById('dcHcomp').textContent = r.H.toFixed(2);
+  document.getElementById('dcLab').textContent = r.lab.map(v => v.toFixed(2)).join(', ');
+  document.getElementById('dcXYZ').textContent = r.xyz.map(v => v.toFixed(4)).join(', ');
+  document.getElementById('dcUname').textContent = r.uname;
+}
+
+// ─── Update Output Panel ───
+function updateOutput() {
+  const r = lastResult;
+  if (!r) return;
+
+  const hex = rgbToHex(r.rgb);
+  const cssRgb = rgbToCssRgb(r.rgb);
+  const cssLab = labToCssLab(r.lab);
+  const cssOklch = jchToCssOklch([r.J, r.C, r.h]);
+  const cssSrgb = rgbToCssColorSrgb(r.rgb);
+
+  document.getElementById('codeHex').textContent = hex;
+  document.getElementById('codeRgb').textContent = cssRgb;
+  document.getElementById('codeLab').textContent = cssLab;
+  document.getElementById('codeOklch').textContent = cssOklch;
+  document.getElementById('codeColorSrgb').textContent = cssSrgb;
+
+  // CSS Custom Properties
+  const gamutWarn = r.outOfGamut ? '\n/* WARNING: out of sRGB gamut — clipped */' : '';
+  const varsCode = `--color-hex: ${hex};\n--color-rgb: ${cssRgb};\n--color-lab: ${cssLab};\n--color-oklch: ${cssOklch};\n--color-srgb: ${cssSrgb};\n--color-name: ${r.classification};\n--color-depth: ${r.depthDesc};\n--color-ncs: ${r.ncsName};${gamutWarn}`;
+  document.getElementById('codeVars').textContent = varsCode;
+
+  // Design Token
+  const token = buildDesignToken(r);
+  document.getElementById('codeToken').textContent = JSON.stringify(token, null, 2);
+}
+
+// ─── Design Token Builder ───
+function buildDesignToken(r) {
+  const hex = rgbToHex(r.rgb);
+  return {
+    name: r.uname.toLowerCase().replace(/\s/g, '-'),
+    value: hex,
+    css: {
+      hex: hex,
+      rgb: rgbToCssRgb(r.rgb),
+      lab: labToCssLab(r.lab),
+      oklch: jchToCssOklch([r.J, r.C, r.h]),
+      color_srgb: rgbToCssColorSrgb(r.rgb)
+    },
+    meta: {
+      classification: r.classification,
+      depth: r.depthDesc,
+      ncs_hue: r.ncsName,
+      is_out_of_gamut: r.outOfGamut,
+      u_name: r.uname
+    }
+  };
+}
+
+// ─── Copy to Clipboard ───
+const copyTexts = {
+  hex: () => rgbToHex(lastResult.rgb),
+  rgb: () => rgbToCssRgb(lastResult.rgb),
+  lab: () => labToCssLab(lastResult.lab),
+  oklch: () => jchToCssOklch([lastResult.J, lastResult.C, lastResult.h]),
+  colorsrgb: () => rgbToCssColorSrgb(lastResult.rgb),
+  vars: () => document.getElementById('codeVars').textContent,
+  token: () => document.getElementById('codeToken').textContent
+};
+
+function copyBlock(key) {
+  if (!lastResult) return;
+  const text = copyTexts[key]();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+// ─── File Download Helpers ───
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function downloadJSON() {
+  if (!lastResult) return;
+  const token = buildDesignToken(lastResult);
+  const json = JSON.stringify(token, null, 2);
+  downloadFile(json, 'color-token.json', 'application/json');
+}
+
+function downloadCSS() {
+  if (!lastResult) return;
+  const vars = document.getElementById('codeVars').textContent;
+  const css = `:root {\n  ${vars.split('\n').join('\n  ')}\n}`;
+  downloadFile(css, 'color-variables.css', 'text/css');
+}
+
+// ─── Auto-compute on Enter key ───
+document.querySelectorAll('input[type="number"]').forEach(input => {
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') compute();
+  });
+});
+
+// ─── Initial compute on load ───
+window.addEventListener('DOMContentLoaded', () => {
+  compute();
+});
+</script>
+</body>
+</html>
